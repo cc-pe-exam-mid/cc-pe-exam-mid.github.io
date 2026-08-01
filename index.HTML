@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>长春八年级男生体测计分工具</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        body {
+            background: #f5f7fa;
+            padding: 30px;
+        }
+        .box {
+            max-width: 650px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 25px 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px #ddd;
+        }
+        h2 {
+            text-align: center;
+            color: #222;
+            margin-bottom: 25px;
+        }
+        .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 12px 0;
+        }
+        label {
+            width: 160px;
+            color: #333;
+        }
+        input {
+            flex: 1;
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+        button {
+            width: 100%;
+            padding: 11px;
+            margin-top: 15px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #1d4ed8;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 18px;
+            background: #f0f7ff;
+            border-radius: 8px;
+            line-height: 1.7;
+        }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h2>长春市八年级男生体测计分工具</h2>
+
+    <div class="row">
+        <label>身高(m)：</label>
+        <input type="number" step="0.001" id="height" placeholder="满分示例：1.70">
+    </div>
+    <div class="row">
+        <label>体重(kg)：</label>
+        <input type="number" step="0.1" id="weight" placeholder="满分示例：60.0">
+    </div>
+    <div class="row">
+        <label>肺活量(mL)：</label>
+        <input type="number" id="vc" placeholder="满分示例：3940">
+    </div>
+    <div class="row">
+        <label>50米跑(秒)：</label>
+        <input type="number" step="0.1" id="fifty" placeholder="满分示例：7.5">
+    </div>
+    <div class="row">
+        <label>坐位体前屈(cm)：</label>
+        <input type="number" step="0.1" id="sitReach" placeholder="满分示例：19.6">
+    </div>
+    <div class="row">
+        <label>立定跳远(cm)：</label>
+        <input type="number" id="jump" placeholder="满分示例：240">
+    </div>
+    <div class="row">
+        <label>引体向上(个)：</label>
+        <input type="number" id="pullUp" placeholder="满分示例：14">
+    </div>
+    <div class="row">
+        <label>1000米总秒数：</label>
+        <input type="number" id="run1000" placeholder="满分示例：230">
+    </div>
+
+    <button onclick="calc()">开始计算成绩</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+// 1.BMI得分
+function getBmiScore(bmi) {
+    if (bmi >= 15.7 && bmi <= 22.5) return 100;
+    else if (bmi <= 15.6 || (bmi >= 22.6 && bmi <= 25.2)) return 80;
+    return 60;
+}
+// 2.肺活量
+function getVcScore(vc) {
+    if (vc >= 3940) return 100;
+    if (vc >= 3820) return 95;
+    if (vc >= 3700) return 90;
+    if (vc >= 3450) return 85;
+    if (vc >= 3200) return 80;
+    if (vc >= 3080) return 78;
+    if (vc >= 2960) return 76;
+    if (vc >= 2840) return 74;
+    if (vc >= 2720) return 72;
+    if (vc >= 2600) return 70;
+    if (vc >= 2480) return 68;
+    if (vc >= 2360) return 66;
+    if (vc >= 2240) return 64;
+    if (vc >= 2120) return 62;
+    if (vc >= 2000) return 60;
+    if (vc >= 1890) return 50;
+    if (vc >= 1780) return 40;
+    if (vc >= 1670) return 30;
+    if (vc >= 1560) return 20;
+    return 10;
+}
+// 3.50米
+function get50Score(s) {
+    if (s <= 7.5) return 100;
+    if (s <= 7.6) return 95;
+    if (s <= 7.7) return 90;
+    if (s <= 7.8) return 85;
+    if (s <= 7.9) return 80;
+    if (s <= 8.1) return 78;
+    if (s <= 8.3) return 76;
+    if (s <= 8.5) return 74;
+    if (s <= 8.7) return 72;
+    if (s <= 8.9) return 70;
+    if (s <= 9.1) return 68;
+    if (s <= 9.3) return 66;
+    if (s <= 9.5) return 64;
+    if (s <= 9.7) return 62;
+    if (s <= 9.9) return 60;
+    if (s <= 10.1) return 50;
+    if (s <= 10.3) return 40;
+    if (s <= 10.5) return 30;
+    if (s <= 10.7) return 20;
+    return 10;
+}
+// 4.坐位体前屈
+function getSitScore(cm) {
+    if (cm >= 19.6) return 100;
+    if (cm >= 17.7) return 95;
+    if (cm >= 15.8) return 90;
+    if (cm >= 13.7) return 85;
+    if (cm >= 11.6) return 80;
+    if (cm >= 10.3) return 78;
+    if (cm >= 9.0) return 76;
+    if (cm >= 7.7) return 74;
+    if (cm >= 6.4) return 72;
+    if (cm >= 5.1) return 70;
+    if (cm >= 3.8) return 68;
+    if (cm >= 2.5) return 66;
+    if (cm >= 1.2) return 64;
+    if (cm >= -0.1) return 62;
+    if (cm >= -1.4) return 60;
+    if (cm >= -2.6) return 50;
+    if (cm >= -3.8) return 40;
+    if (cm >= -5.0) return 30;
+    if (cm >= -6.2) return 20;
+    return 10;
+}
+// 5.立定跳远
+function getJumpScore(cm) {
+    if (cm >= 240) return 100;
+    if (cm >= 233) return 95;
+    if (cm >= 226) return 90;
+    if (cm >= 218) return 85;
+    if (cm >= 210) return 80;
+    if (cm >= 206) return 78;
+    if (cm >= 202) return 76;
+    if (cm >= 198) return 74;
+    if (cm >= 194) return 72;
+    if (cm >= 190) return 70;
+    if (cm >= 186) return 68;
+    if (cm >= 182) return 66;
+    if (cm >= 178) return 64;
+    if (cm >= 174) return 62;
+    if (cm >= 170) return 60;
+    if (cm >= 165) return 50;
+    if (cm >= 160) return 40;
+    if (cm >= 155) return 30;
+    if (cm >= 150) return 20;
+    return 10;
+}
+// 6.引体向上
+function getPullScore(num) {
+    if (num >= 14) return 100;
+    if (num >= 13) return 95;
+    if (num >= 12) return 90;
+    if (num >= 11) return 85;
+    if (num >= 10) return 80;
+    if (num >= 9) return 76;
+    if (num >= 8) return 72;
+    if (num >= 7) return 68;
+    if (num >= 6) return 64;
+    if (num >= 5) return 60;
+    if (num >= 4) return 50;
+    if (num >= 3) return 40;
+    if (num >= 2) return 30;
+    if (num >= 1) return 20;
+    return 10;
+}
+// 7.1000米
+function getRunScore(sec) {
+    if (sec <= 230) return 100;
+    if (sec <= 235) return 95;
+    if (sec <= 240) return 90;
+    if (sec <= 247) return 85;
+    if (sec <= 255) return 80;
+    if (sec <= 260) return 78;
+    if (sec <= 265) return 76;
+    if (sec <= 270) return 74;
+    if (sec <= 275) return 72;
+    if (sec <= 280) return 70;
+    if (sec <= 285) return 68;
+    if (sec <= 290) return 66;
+    if (sec <= 295) return 64;
+    if (sec <= 300) return 62;
+    if (sec <= 305) return 60;
+    if (sec <= 325) return 50;
+    if (sec <= 345) return 40;
+    if (sec <= 365) return 30;
+    if (sec <= 385) return 20;
+    return 10;
+}
+
+function calc() {
+    // 获取输入
+    const h = Number(document.getElementById("height").value);
+    const w = Number(document.getElementById("weight").value);
+    const vc = Number(document.getElementById("vc").value);
+    const fifty = Number(document.getElementById("fifty").value);
+    const sit = Number(document.getElementById("sitReach").value);
+    const jump = Number(document.getElementById("jump").value);
+    const pull = Number(document.getElementById("pullUp").value);
+    const run = Number(document.getElementById("run1000").value);
+
+    // 校验
+    if (!h || !w || !vc || !fifty || sit === "" || !jump || pull === "" || !run) {
+        document.getElementById("result").innerHTML = "<span style='color:red'>请完整填写所有数据！</span>";
+        return;
+    }
+
+    const bmi = w / (h * h);
+    const sBmi = getBmiScore(bmi);
+    const sVc = getVcScore(vc);
+    const s50 = get50Score(fifty);
+    const sSit = getSitScore(sit);
+    const sJump = getJumpScore(jump);
+    const sPull = getPullScore(pull);
+    const sRun = getRunScore(run);
+
+    // 分项折合
+    const itemBmi = 1.5 * sBmi / 100;
+    const itemVc = 1.5 * sVc / 100;
+    const item50 = 2.0 * s50 / 100;
+    const itemSit = 1.0 * sSit / 100;
+    const itemJump = 1.0 * sJump / 100;
+    const itemPull = 1.0 * sPull / 100;
+    const itemRun = 2.0 * sRun / 100;
+
+    const total = itemBmi + itemVc + item50 + itemSit + itemJump + itemPull + itemRun;
+    const final = total >= 8 ? 10 : total;
+
+    // 输出文本
+    let res = `
+<b>=== 单项百分得分 & 折合分 ===</b><br>
+BMI(${bmi.toFixed(2)})：${sBmi}分 → ${itemBmi.toFixed(2)}<br>
+肺活量${vc}mL：${sVc}分 → ${itemVc.toFixed(2)}<br>
+50米${fifty}s：${s50}分 → ${item50.toFixed(2)}<br>
+坐位体前屈${sit}cm：${sSit}分 → ${itemSit.toFixed(2)}<br>
+立定跳远${jump}cm：${sJump}分 → ${itemJump.toFixed(2)}<br>
+引体向上${pull}个：${sPull}分 → ${itemPull.toFixed(2)}<br>
+1000米${run}秒：${sRun}分 → ${itemRun.toFixed(2)}<br>
+<hr>
+七项折合总分：${total.toFixed(2)}<br>
+<span style="font-size:18px;color:#c00"><b>体质测试最终得分（满分10）：${final.toFixed(2)}</b></span>
+`;
+    document.getElementById("result").innerHTML = res;
+}
+</script>
+</body>
+</html>
